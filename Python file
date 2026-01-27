@@ -1,0 +1,98 @@
+class Material:
+    def __init__(self, titulo, autor):
+        self.titulo = titulo
+        self.autor = autor
+
+    def mostrar(self):
+        return f"Título: {self.titulo}\nAutor: {self.autor}"
+
+
+class Revista(Material):
+    def __init__(self, titulo, autor, isbm, paginas):
+        super().__init__(titulo, autor)
+        self.isbm = isbm
+        self.paginas = paginas
+
+    def mostrar(self):
+        return (super().mostrar() +
+                f"\nISBM: {self.isbm}"
+                f"\nPáginas: {self.paginas}")
+
+
+class Libro(Material):
+    def __init__(self, titulo, autor, isbn, paginas):
+        super().__init__(titulo, autor)
+        self.isbn = isbn
+        self.paginas = paginas
+
+    def mostrar(self):
+        return (super().mostrar() +
+                f"\nISBN: {self.isbn}"
+                f"\nPáginas: {self.paginas}")
+
+
+class Audiolibro(Material):
+    def __init__(self, titulo, autor, duracion):
+        super().__init__(titulo, autor)
+        self.duracion = duracion
+
+    def mostrar(self):
+        return super().mostrar() + f"\nDuración: {self.duracion} min"
+
+
+class VideoCurso(Material):
+    def __init__(self, titulo, autor, horas):
+        super().__init__(titulo, autor)
+        self.horas = horas
+
+    def mostrar(self):
+        return super().mostrar() + f"\nHoras totales: {self.horas}"
+
+
+
+
+print("¿Qué desea registrar?")
+print("1. Libro")
+print("2. Revista")
+print("3. Audiolibro")
+print("4. VideoCurso")
+
+opcion = input("Elige una opción: ")
+
+match opcion:
+    case "1":
+        t = input("Título: ")
+        a = input("Autor: ")
+        i = input("ISBN: ")
+        p = input("Páginas: ")
+        material = Libro(t, a, i, p)
+
+    case "2":
+        t = input("Título: ")
+        a = input("Autor: ")
+        i = input("ISBM: ")
+        p = input("Páginas: ")
+        material = Revista(t, a, i, p)
+
+    case "3":
+        t = input("Título: ")
+        a = input("Autor: ")
+        d = input("Duración en minutos: ")
+        material = Audiolibro(t, a, d)
+
+    case "4":
+        t = input("Título: ")
+        a = input("Autor: ")
+        h = input("Horas totales: ")
+        material = VideoCurso(t, a, h)
+
+    case _:
+        print("Opción no válida")
+        material = None
+
+if material:
+    print("\n--- Material Registrado ---")
+    print(material.mostrar())
+
+
+
